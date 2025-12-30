@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hava Durumu</title>
+
+    <!-- MOBİL UYUMLULUK -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="{{ weather.bg if weather else '' }}">
+
+<div class="container">
+    <h1>Hava Durumu</h1>
+
+    <form method="POST">
+        <select name="city" required>
+            <option value="">Şehir seçin</option>
+            {% for city in cities %}
+                <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Göster</button>
+    </form>
+
+    {% if weather %}
+    <div class="card">
+        <h2>{{ weather.city }}</h2>
+        <div class="icon">{{ weather.icon }}</div>
+        <p class="temp">{{ weather.temp }}°C</p>
+        <p>{{ weather.desc }}</p>
+
+        <div class="forecast">
+            {% for day in weather.daily %}
+            <div class="day">
+                <div>{{ day.icon }}</div>
+                <small>{{ day.desc }}</small>
+                <small>{{ day.min }}° / {{ day.max }}°</small>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

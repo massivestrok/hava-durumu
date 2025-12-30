@@ -1,0 +1,95 @@
+* {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s;
+}
+
+/* Arka planlar */
+body.sunny { background: linear-gradient(135deg, #fce38a, #f38181); }
+body.cloudy { background: linear-gradient(135deg, #d7d2cc, #304352); }
+body.rain { background: linear-gradient(135deg, #4b79a1, #283e51); }
+body.snow { background: linear-gradient(135deg, #e6e9f0, #eef1f5); }
+body.storm { background: linear-gradient(135deg, #232526, #414345); }
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 420px;   /* mobil + tablet */
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+select, button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+select {
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+button {
+    border: none;
+    background: #4facfe;
+    color: white;
+    font-weight: 600;
+}
+
+.card {
+    margin-top: 15px;
+}
+
+.icon {
+    font-size: 48px;
+}
+
+.temp {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* 3 günlük tahmin – mobil uyumlu */
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.day {
+    background: #f5f7fa;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* TABLET & DESKTOP */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .temp {
+        font-size: 46px;
+    }
+}
